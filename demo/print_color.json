@@ -1,0 +1,16 @@
+{
+  "_说明": "打印校色设置。删掉整个文件、或全部保持 1.0 / 空 = 不校色，打印像素与屏幕完全一致（此时 HiTi 驱动「颜色」页选 HiTi Classic Color）。",
+  "_gamma": "1.0 = 不变；>1 提亮（热升华相纸偏暗时可试 1.05~1.15）；<1 压暗。",
+  "_brightness_contrast_saturation": "1.0 = 不变，按需微调，例如 0.95 或 1.05。",
+  "_icc_profile": "打印机配置。填 P525 官方配置名即可（驱动已装到系统），例如 P525-K-Vc-V0.92 或 P525-T-Vc-V0.92：色带/相纸包装型号是 RK-P525K 用 K，RK-P525T 用 T，Vc 为最新批次。也可填绝对路径或相对 demo 目录的路径。留空 = 不做色彩空间转换。",
+  "_icc_注意": "启用 icc_profile 后，HiTi 驱动「打印首选项 → 颜色」必须改成「不使用色彩管理（Do not apply color management）」，否则会被转换两次，偏色更明显。",
+  "_render_intent": "perceptual / relative / absolute / saturation，仅在填了 icc_profile 时生效。",
+  "_print_mode": "fill = 一律铺满相纸（默认，标准照/高清照在一张相纸上出一张大图，六寸排版本来就是铺满）；actual = 单张按图片自带 300dpi 的真实尺寸上纸（二寸打 35x49mm 居中），只在需要小尺寸单张时改这个。",
+  "gamma": 1.0,
+  "brightness": 1.0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "icc_profile": "",
+  "render_intent": "perceptual",
+  "print_mode": "fill"
+}
