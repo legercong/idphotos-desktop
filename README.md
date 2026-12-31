@@ -42,7 +42,7 @@
 | **背景可选"不换底"** | 客户已经处理好背景时，选"不换底"只按人脸重新构图裁切，背景像素原样保留（不抠图、不重绘），同时省掉抠图步骤、出片更快 |
 | **预设尺寸给毫米和裁剪张数** | 下拉框显示 `一寸 25×35mm 12张`；张数随相纸选择实时换算（六寸 12 / 五寸 10 / A4 24），与排版照实际落纸张数逐尺寸对账一致 |
 | **导出格式名实一致** | 后缀是 `.jpeg` 文件里就是 JPEG，是 `.png` 就是 PNG（改前勾 JPEG 出来的其实是 PNG 字节）；限定体积（如 100KB）压出来必是 JPEG 并如实写后缀。按文件头判类型的微信报名系统 / 政务网上传口不再被打回 |
-| **免安装整合包** | [Releases](https://github.com/legercong/idphotos-desktop/releases) 下载「免安装版」，包内自带 Python 运行环境与 3 个模型权重，解压双击 `启动.cmd` 即用，客户电脑不用装 Python、不用联网 |
+| **免安装整合包** | [Releases](https://github.com/legercong/idphotos-desktop/releases) 下载「免安装版」（约 251 MB），包内自带 Python 运行环境与抠图/人脸权重，解压双击 `启动.cmd` 即用，客户电脑不用装 Python、不用联网；未内置 `retinaface-resnet50.onnx`（104 MB），需要时放回 `hivision\creator\retinaface\weights\` 即自动出现在下拉框 |
 
 **只想直接出片、不改代码**（Windows）：去 [Releases](https://github.com/legercong/idphotos-desktop/releases)
 下载免安装整合包，解压后双击 `启动.cmd`；打不开就用 `启动_调试.cmd`，错误会直接显示在窗口里。

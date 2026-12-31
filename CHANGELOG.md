@@ -224,7 +224,12 @@
 ### 11. 免安装整合包（客户机不用装 Python）
 
 - Release 里新增「免安装版」附件：包内自带一份完整 Python 运行环境（`python\` 目录），解压后双击
-  「启动.cmd」就能用，不需要装 Python、不需要 pip、不需要联网下模型（3 个权重已放在包内）。
+  「启动.cmd」就能用，不需要装 Python、不需要 pip、不需要联网。包内置两个抠图权重
+  （`hivision_modnet`、`modnet_photographic_portrait_matting`）与 mtcnn 的 pnet/onet/rnet；
+  **未内置 `retinaface-resnet50.onnx`**（104 MB，为控制体积），此时「人脸检测模型」只有
+  face++（联网）与 mtcnn（默认）。需要它时把该 onnx 放进
+  `hivision\creator\retinaface\weights\` 重启即可，下拉框会自动多出该选项——代码本来就按文件
+  是否存在来生成候选项（`demo/ui.py` 里缺省值也会自动回落到 mtcnn），不用改任何配置。
 - `启动.cmd` 找解释器的顺序：`HIVISION_PYTHON` → 包内 `python\pythonw.exe` → `C:\HivisionPy` → 系统 PATH；
   启动前设 `PYTHONNOUSERSITE=1` 并清空 `PYTHONHOME` / `PYTHONPATH`，避免客户机上已装的别的 Python
   或用户站点里的包串味。另有「启动_调试.cmd」，出错时能直接在窗口里看到 traceback。
@@ -232,6 +237,18 @@
   skimage、sklearn、sympy、networkx、pymupdf、androguard、rapidocr、sqlalchemy、IPython 栈、pip
   以及各包的 `test/tests` 目录，只留 numpy / pandas / gradio / opencv / onnxruntime / Pillow /
   pywebview / PyQt5，压到约 1.1 GB（未压缩）。
+- **再做一轮瘦身后压缩包 479 MB → 251 MB（解包 1155 MB → 590 MB）**，只删运行时用不到的东西：
+  `python\Library\lib`（conda `.lib` 静态库 105 MB）与 `include`、mamba 包管理链与 `Library\bin`
+  里的命令行工具、gradio 前端 `.map` 调试符号（79 MB）、界面没 import 的 Qt 模块
+  （Quick/Qml/Designer/Location/Web… 连同 `Qt5\qml`、`translations`、无用的 plugins 类别）、
+  OpenCV 旧版 `opencv_videoio_ffmpeg4130_64.dll` 与没被引用的 `cv2\data`（haar 级联）、
+  `fontTools`/`PyInstaller`/`conda`/`mpmath`/`shapely.libs`/pip 卸载残留 `~il`、libarchive 手册页、
+  以及全部 `__pycache__`（客户机首用自动重建，仅第一次启动慢 2~4 秒）。
+  **保留清单**：numpy / numpy.libs / pandas / gradio / cv2.pyd / onnxruntime / PyQt5
+  的 QtCore+QtGui+QtWidgets+QtPrintSupport / `pywin32_system32`（`demo/ui.py` 用 `win32print`
+  枚举打印机，少了 `pywintypes313.dll` 列不出打印机）/ 抠图权重 / `demo/print_color.json`。
+  验收方式：把压缩包解压到全新目录，只用包内 `python\python.exe` 跑 `launcher.py --selftest`，
+  标准照 / 高清 / 排版三个文件的后缀与文件头逐一对上，出片检查通过。
 - 一个必须连环境一起处理的坑：本机 `numpy` 和 `PyQt5` 其实装在**用户站点**
   （`%APPDATA%\Python\Python313\site-packages`），conda 环境里那份 numpy 的 `numpy.libs` 已被 pip
   卸载残留改名成 `~umpy.libs`，只用包内那份会直接 `ImportError: DLL load failed while importing
